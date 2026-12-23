@@ -766,7 +766,7 @@
     }
     play.addEventListener("click", function () {
       frame = document.createElement("iframe");
-      frame.src = "https://rimwake.adivsanklapur.workers.dev/play?mode=heat";
+      frame.src = "https://rimwake.com/play?mode=heat";
       frame.title = "Rimwake, Heat Check";
       frame.allow = "autoplay; fullscreen";
       var f = frame;
@@ -1241,13 +1241,12 @@
     { g: "Do", l: "Copy email address", s: EMAIL, ic: "@", k: "contact mail", run: copyEmail },
     { g: "Do", l: "Toggle light / dark", ic: "◐", k: "theme mode dark light", run: toggleTheme },
     { g: "Do", l: "Play a Chopin phrase", ic: "♪", k: "piano music", run: function () { goTo("about")(); setTimeout(playPhrase, reduced ? 0 : 500); } },
-    { g: "Open", l: "Play Rimwake", s: "Browser game", ic: "↗", k: "basketball game project new", run: openUrl("https://rimwake.adivsanklapur.workers.dev/play") },
+    { g: "Open", l: "Play Rimwake", s: "rimwake.com", ic: "↗", k: "basketball game project new", run: openUrl("https://rimwake.com") },
     { g: "Open", l: "GitHub", s: "adiseshvsanklapur", ic: "↗", k: "code repos", run: openUrl("https://github.com/adiseshvsanklapur") },
     { g: "Open", l: "LinkedIn", s: "adivsanklapur", ic: "↗", k: "profile", run: openUrl("https://www.linkedin.com/in/adivsanklapur/") },
     { g: "Open", l: "ICML 2026 paper", s: "PDF", ic: "↗", k: "research diversity synthetic data", run: openUrl("https://genaicreativity.org/icml2026/files/67/67_paper.pdf") },
     { g: "Open", l: "Inference router repo", s: "GitHub", ic: "↗", k: "vllm c++ project", run: openUrl("https://github.com/adiseshvsanklapur/cache-aware-inference-router") },
     { g: "Open", l: "Order book engine repo", s: "GitHub", ic: "↗", k: "lob c++ quant matching", run: openUrl("https://github.com/adiseshvsanklapur/High-Performance-LOB") },
-    { g: "Open", l: "Rimwake repo", s: "GitHub", ic: "↗", k: "basketball game javascript project", run: openUrl("https://github.com/adiseshvsanklapur/after-timeout") },
     { g: "Open", l: "Table reasoning repo", s: "GitHub", ic: "↗", k: "flan t5 nlp llm project", run: openUrl("https://github.com/adiseshvsanklapur/ECS111FinalProject") },
     { g: "Open", l: "LLM Inspector repo", s: "GitHub", ic: "↗", k: "judge evaluation ollama project", run: openUrl("https://github.com/adiseshvsanklapur/LLM-Inspector") },
     { g: "Open", l: "AccessMap AI repo", s: "GitHub", ic: "↗", k: "hackdavis project map", run: openUrl("https://github.com/adiseshvsanklapur/AccessMapAI") },

@@ -12,5 +12,6 @@ fs.mkdirSync(out, { recursive: true });
 for (const file of files) {
   fs.copyFileSync(path.join(root, file), path.join(out, file));
 }
+fs.cpSync(path.join(root, "media"), path.join(out, "media"), { recursive: true });
 
 console.log(`Built static site → ${out}`);

@@ -12,11 +12,11 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adisesh Sanklapur — Software Engineer & ML Researcher</title>
-  <meta name="description" content="Adisesh Venkatesh Sanklapur — CS at UC Davis (Dec 2027). Software Engineering Intern at Shopify, first author at ICML 2026, AI Systems Researcher at ARMS Lab. Systems, search, and LLM inference." />
+  <meta name="description" content="Adisesh Venkatesh Sanklapur — CS at UC Davis (Dec 2027). Software Engineering Intern at Shopify, ICML 2026 workshop author, AI Systems Researcher at ARMS Lab. Systems, search, and LLM inference." />
   <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)" />
   <meta property="og:title" content="Adisesh Sanklapur — Software Engineer & ML Researcher" />
-  <meta property="og:description" content="SWE Intern at Shopify · First author, ICML 2026 · C++20 inference router: −43% p99 latency." />
+  <meta property="og:description" content="SWE Intern at Shopify · ICML 2026 workshop paper · C++20 order book: 23M msg/s." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://adivsanklapur.netlify.app/" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -107,13 +107,19 @@
           <a class="hb-tile hb-icml" href="#research">
             <span class="hb-k mono">Published</span>
             <span class="hb-big">ICML 2026</span>
-            <span class="hb-s">First author · output diversity in LLMs</span>
+            <span class="hb-s">Workshop, sole author · output diversity in LLMs</span>
           </a>
           <div class="hb-tile hb-edu">
             <span class="hb-k mono">Education</span>
             <span class="hb-big">UC Davis</span>
             <span class="hb-s">B.S. Computer Science · Dec 2027</span>
           </div>
+          <a class="hb-tile hb-new" href="#rimwake">
+            <span class="hb-k mono">New</span>
+            <span class="hb-big">Rimwake</span>
+            <span class="hb-s">Five-on-five basketball. Play it on this page.</span>
+            <span class="hb-go" aria-hidden="true">↓</span>
+          </a>
 
           <figure class="sim hb-sim" id="sim" aria-label="Interactive simulation of a cache-aware inference router">
             <div class="sim-head mono">
@@ -139,9 +145,10 @@
     <div class="ticker" aria-label="Highlights">
       <div class="ticker-track">
         <div class="ticker-set">
-          <span>First author · ICML 2026</span><i>✦</i>
+          <span>ICML 2026 workshop · Sole author</span><i>✦</i>
           <span>SWE Intern · Shopify</span><i>✦</i>
-          <span>−43% p99 · C++20 router</span><i>✦</i>
+          <span>New · Rimwake, a browser basketball game</span><i>✦</i>
+          <span>Prefix-aware · C++20 router</span><i>✦</i>
           <span>23M msg/s · C++ order book</span><i>✦</i>
           <span>Top 3 of 100+ · HackDavis ’26</span><i>✦</i>
           <span>Top 5 · Cornell Quant ’23</span><i>✦</i>
@@ -149,9 +156,10 @@
           <span>Dean’s List</span><i>✦</i>
         </div>
         <div class="ticker-set" aria-hidden="true">
-          <span>First author · ICML 2026</span><i>✦</i>
+          <span>ICML 2026 workshop · Sole author</span><i>✦</i>
           <span>SWE Intern · Shopify</span><i>✦</i>
-          <span>−43% p99 · C++20 router</span><i>✦</i>
+          <span>New · Rimwake, a browser basketball game</span><i>✦</i>
+          <span>Prefix-aware · C++20 router</span><i>✦</i>
           <span>23M msg/s · C++ order book</span><i>✦</i>
           <span>Top 3 of 100+ · HackDavis ’26</span><i>✦</i>
           <span>Top 5 · Cornell Quant ’23</span><i>✦</i>
@@ -164,22 +172,21 @@
     <!-- ================================================================ IMPACT -->
     <section class="bento wrap" id="impact" aria-label="Selected results">
       <article class="b-card b-wide reveal">
-        <div class="b-k mono"><span>Inference router</span><span>p99 latency</span></div>
-        <div class="b-num">−<span data-count="43">43</span>%</div>
-        <p class="b-l">lower p99 latency from routing repeat prompts to the replica that already holds their KV cache.</p>
-        <div class="bars" role="img" aria-label="p99 latency indexed to 100 before; 57 after cache-aware routing">
-          <div class="bar-row"><span class="bar-l">Before</span><div class="bar-track"><div class="bar" style="--v:100" data-tip="Before · p99 indexed to 100"></div></div><span class="bar-v mono">100</span></div>
-          <div class="bar-row"><span class="bar-l">Cache-aware</span><div class="bar-track"><div class="bar bar-accent" style="--v:57" data-tip="Cache-aware · 57 (−43% p99)"></div></div><span class="bar-v mono">57</span></div>
+        <div class="b-k mono"><span>ICML 2026 workshop</span><span>Output diversity</span></div>
+        <div class="b-num">39.6</div>
+        <p class="b-l">unique nouns per 100 from a lightly tuned student, up from 31.8 for the base model.</p>
+        <div class="bars" role="img" aria-label="Unique nouns per 100 generations: base model 31.8, lightly tuned student 39.6">
+          <div class="bar-row"><span class="bar-l">Base model</span><div class="bar-track"><div class="bar" style="--v:57" data-tip="Base model · 31.8 unique nouns per 100"></div></div><span class="bar-v mono">31.8</span></div>
+          <div class="bar-row"><span class="bar-l">Student</span><div class="bar-track"><div class="bar bar-accent" style="--v:71" data-tip="Light tuning · 39.6 unique nouns per 100"></div></div><span class="bar-v mono">39.6</span></div>
         </div>
-        <p class="b-foot mono">p99 latency, indexed · before = 100</p>
+        <p class="b-foot mono">full width = the teacher, 55.8</p>
       </article>
 
       <article class="b-card reveal">
         <div class="b-k mono"><span>ARMS Lab</span><span>Query latency</span></div>
         <div class="b-num">&lt;<span data-count="40">40</span><small>ms</small></div>
-        <p class="b-l">tolerance lookups, down from multi-second LLM calls.</p>
-        <div class="logscale" role="img" aria-label="Log scale from 10 milliseconds to 10 seconds. The SQL path answers in under 40 milliseconds; the old LLM call took multiple seconds.">
-          <div class="ls-band" data-tip="Old path · LLM call, multi-second"><span class="mono">LLM call</span></div>
+        <p class="b-l">tolerance lookups, answered from SQL instead of an LLM call.</p>
+        <div class="logscale" role="img" aria-label="Log scale from 10 milliseconds to 10 seconds. The SQL path answers in under 40 milliseconds.">
           <div class="ls-mark" style="--x:20.1" data-tip="New path · SQL-backed, &lt;40 ms"><span class="mono">SQL path</span></div>
           <div class="ls-axis mono"><span>10ms</span><span>100ms</span><span>1s</span><span>10s</span></div>
         </div>
@@ -198,11 +205,11 @@
       </article>
 
       <article class="b-card b-wide reveal">
-        <div class="b-k mono"><span>Pinpoint</span><span>Real users</span></div>
-        <div class="b-num"><span data-count="500">500</span>+</div>
-        <p class="b-l">UC Davis students on a real-time lost-and-found platform I shipped.</p>
-        <div class="waffle" data-n="500" role="img" aria-label="500 dots, one per student"></div>
-        <p class="b-foot mono">one dot = one student</p>
+        <div class="b-k mono"><span>Order book</span><span>Fuzz testing</span></div>
+        <div class="b-num">0</div>
+        <p class="b-l">divergences from a reference engine across 30M fuzzed messages.</p>
+        <div class="waffle" data-n="500" role="img" aria-label="500 dots, each 60,000 fuzzed messages, all matching"></div>
+        <p class="b-foot mono">one dot = 60,000 messages</p>
       </article>
     </section>
 
@@ -229,34 +236,30 @@
                 <svg viewBox="0 0 400 300" id="trie-svg" aria-label="A prefix tree maps each prompt prefix to the GPU that already caches it."></svg>
               </div>
               <div class="panel" data-panel="2">
-                <div class="res">
-                  <div class="res-donut">
-                    <svg viewBox="0 0 120 120" aria-label="Fleet cache hit rate 79%">
-                      <circle cx="60" cy="60" r="48" class="donut-track" />
-                      <circle cx="60" cy="60" r="48" class="donut-val" pathLength="100" style="--v:79" />
-                    </svg>
-                    <div class="res-donut-l"><b>79%</b><span class="mono">cache hit rate</span></div>
-                  </div>
+                <div class="res" style="grid-template-columns:1fr">
                   <div class="res-side">
                     <div class="bars">
-                      <div class="bar-row"><span class="bar-l">p99 before</span><div class="bar-track"><div class="bar" style="--v:100" data-tip="p99 before · indexed 100"></div></div><span class="bar-v mono">100</span></div>
-                      <div class="bar-row"><span class="bar-l">p99 after</span><div class="bar-track"><div class="bar bar-accent" style="--v:57" data-tip="p99 after · 57 (−43%)"></div></div><span class="bar-v mono">57</span></div>
+                      <div class="bar-row"><span class="bar-l">GPU-0 load</span><div class="bar-track"><div class="bar" style="--v:72" data-tip="GPU-0 · busy"></div></div><span class="bar-v mono">busy</span></div>
+                      <div class="bar-row"><span class="bar-l">GPU-1 load</span><div class="bar-track"><div class="bar" style="--v:88" data-tip="GPU-1 · busy"></div></div><span class="bar-v mono">busy</span></div>
+                      <div class="bar-row"><span class="bar-l">GPU-2 load</span><div class="bar-track"><div class="bar bar-accent" style="--v:24" data-tip="GPU-2 · least loaded, gets the request"></div></div><span class="bar-v mono">pick</span></div>
+                      <div class="bar-row"><span class="bar-l">GPU-3 load</span><div class="bar-track"><div class="bar" style="--v:56" data-tip="GPU-3 · busy"></div></div><span class="bar-v mono">busy</span></div>
                     </div>
                     <div class="res-stats">
-                      <div><b>−43%</b><span class="mono">p99 latency</span></div>
-                      <div><b>&lt;0.9 ms</b><span class="mono">routing cost</span></div>
+                      <div><b>16</b><span class="mono">token minimum match</span></div>
+                      <div><b>5 min</b><span class="mono">prefix lifetime</span></div>
                     </div>
                   </div>
                 </div>
               </div>
               <div class="panel" data-panel="3">
                 <div class="verify">
-                  <div class="verify-head"><b>50,000 / 50,000</b><span class="mono">generations token-identical</span></div>
-                  <div class="waffle waffle-verify" data-n="500" role="img" aria-label="500 cells, each 100 generations, all verified identical"></div>
+                  <div class="verify-head"><b>24 / 24</b><span class="mono">unit tests passing</span></div>
+                  <div class="waffle waffle-verify" data-n="24" style="grid-template-columns:repeat(12,1fr);gap:6px" role="img" aria-label="24 cells, one per passing unit test"></div>
                   <div class="verify-timeline mono">
-                    <span>load test</span>
-                    <span class="vt-fail">⚡ replica failure injected</span>
-                    <span>0 divergence</span>
+                    <span>trie 9</span>
+                    <span>routing 7</span>
+                    <span>replicas 4</span>
+                    <span>tokenizer 4</span>
                   </div>
                 </div>
               </div>
@@ -272,17 +275,17 @@
             <div class="step" data-step="1">
               <span class="step-n mono">02 · The idea</span>
               <h3>Route by prefix, on the hot path.</h3>
-              <p>I wrote a C++20 router that keeps a prefix tree of which replica holds which prompt prefix, and pins each request to the replica that already has its KV cache. Matching costs <b>under 0.9 ms per request</b>, behind an OpenAI-compatible API.</p>
+              <p>I wrote a C++20 router that keeps a prefix tree of which replica holds which prompt prefix, and pins each request to the replica that already has its KV cache. It needs <b>at least 16 matching tokens</b>, and sits behind an OpenAI-compatible API.</p>
             </div>
             <div class="step" data-step="2">
-              <span class="step-n mono">03 · The result</span>
-              <h3>−43% p99 latency. 79% cache hits.</h3>
-              <p>Tail latency drops because repeat prompts skip recomputation. The fleet-wide cache hit rate rose to <b>79%</b>, and <b>p99 latency fell 43%</b>.</p>
+              <span class="step-n mono">03 · The fallback</span>
+              <h3>No match? The least-loaded GPU gets it.</h3>
+              <p>A short or unknown prefix isn’t worth waiting for, so those requests go to the <b>least-loaded healthy replica</b>. Entries expire after five minutes, because an old cache is probably gone.</p>
             </div>
             <div class="step" data-step="3">
-              <span class="step-n mono">04 · The proof</span>
-              <h3>Faster, and provably the same output.</h3>
-              <p>A router must never change what the model says. I checked <b>50K generations token-for-token</b> against direct-to-engine output, under load and with an injected replica failure. <b>Zero divergence.</b></p>
+              <span class="step-n mono">04 · The checks</span>
+              <h3>A router must never change the answer.</h3>
+              <p><b>24 unit tests</b> pass in CI, and the router runs end to end against mock replicas. A verification harness compares routed output with direct-to-engine output.</p>
               <div class="chips"><span>C++20</span><span>vLLM</span><span>OpenAI-compatible API</span><span>Docker</span><span>Kubernetes</span></div>
               <a class="case-link" href="https://github.com/adiseshvsanklapur/cache-aware-inference-router" target="_blank" rel="noopener">Read the code on GitHub <span class="arrow">↗</span></a>
             </div>
@@ -323,11 +326,11 @@
             </div>
             <div class="xp-body">
               <ul>
-                <li>Cut tolerance-query latency from multi-second LLM calls to <b>sub-40 ms</b> by moving lookups onto a SQL-backed service path.</li>
-                <li>Built a Python FastAPI backend that maps SolidWorks part features to tolerance limits, replacing manual lookups in engineering standards.</li>
-                <li>Removed the CAD workstation dependency with a C# COM integration, and prototyped a RAG layer that cites its sources over the ANSI/ISO corpus.</li>
+                <li>Brought tolerance queries <b>under 40 ms</b> by looking them up in SQL instead of calling an LLM.</li>
+                <li>Built a Python FastAPI backend that maps SolidWorks part features to tolerance limits.</li>
+                <li>Wrote a C# SolidWorks service with a mock mode, so the pipeline also runs without a CAD workstation.</li>
               </ul>
-              <div class="chips"><span>Python</span><span>FastAPI</span><span>SQL</span><span>C#</span><span>SolidWorks</span><span>RAG</span></div>
+              <div class="chips"><span>Python</span><span>FastAPI</span><span>SQL</span><span>C#</span><span>SolidWorks</span></div>
             </div>
           </li>
 
@@ -339,11 +342,10 @@
             </div>
             <div class="xp-body">
               <ul>
-                <li>Shipped a real-time lost-and-found platform to <b>500+ UC Davis students</b> on Next.js and Supabase, with live WebSocket match updates.</li>
-                <li>Added tag-based fuzzy matching over a PostgreSQL full-text index, so students see likely matches instantly across 1K+ listings.</li>
-                <li>Secured per-user data and blocked bot signups by pairing PostgreSQL row-level security with Google OAuth.</li>
+                <li>Helped build a lost-and-found platform for UC Davis on Next.js and Supabase.</li>
+                <li>Connected the dashboard, search and filters to the backend, and added Google sign-in.</li>
               </ul>
-              <div class="chips"><span>Next.js</span><span>Supabase</span><span>PostgreSQL</span><span>WebSockets</span><span>OAuth</span></div>
+              <div class="chips"><span>Next.js</span><span>Supabase</span><span>PostgreSQL</span><span>OAuth</span></div>
             </div>
           </li>
 
@@ -397,10 +399,10 @@
 
         <article class="paper reveal">
           <div class="paper-main">
-            <div class="paper-venue mono"><span class="badge badge-accent mono">ICML 2026</span><span>First author</span></div>
+            <div class="paper-venue mono"><span class="badge badge-accent mono">ICML 2026 Workshop</span><span>Sole author</span></div>
             <h3 class="paper-title">On the Transfer of Output Diversity via Synthetic Data in Language Models</h3>
             <p class="paper-abs">
-              I fine-tuned Llama 3.2 with LoRA in MLX to test whether a teacher model’s output diversity carries over to a student trained on its synthetic data. I built automated noun-probe and creativity evaluation harnesses and ran them across 1,250 generations to measure how much diversity each pipeline kept.
+              I fine-tuned Llama 3.2 with LoRA in MLX to test whether a teacher model’s output diversity carries over to a student trained on its synthetic data. Light tuning kept part of it: 39.6 unique nouns per 100, against 31.8 for the base model and 55.8 for the teacher. Heavier tuning fell back toward the base.
             </p>
             <div class="paper-links">
               <a class="btn btn-ink" href="https://genaicreativity.org/icml2026/files/67/67_paper.pdf" target="_blank" rel="noopener">Read the paper ↗</a>
@@ -417,9 +419,9 @@
               <div class="collapse-labels mono"><span>light tuning</span><span id="tune-read">varied outputs</span><span>heavy tuning</span></div>
             </div>
             <dl class="findings">
-              <div><dt class="mono">Kept under light tuning</dt><dd>29–39<small>%</small></dd><div class="mini" data-tip="29–39% of diversity gains kept"><i style="left:29%;width:10%"></i></div><p>of the diversity gains survived distillation</p></div>
-              <div><dt class="mono">Heavy tuning</dt><dd>68.4<small>%</small></dd><div class="mini" data-tip="68.4% top-5 repetition"><i style="left:0;width:68.4%"></i></div><p>top-5 repetition after outputs collapsed</p></div>
-              <div><dt class="mono">Evaluated</dt><dd>1,250</dd><p>generations across the eval harnesses</p></div>
+              <div><dt class="mono">Light tuning</dt><dd>39.6</dd><div class="mini" data-tip="39.6 unique nouns per 100"><i style="left:0;width:39.6%"></i></div><p>unique nouns per 100 generations</p></div>
+              <div><dt class="mono">Heavy tuning</dt><dd>36.8</dd><div class="mini" data-tip="36.8 unique nouns per 100"><i style="left:0;width:36.8%"></i></div><p>falls back toward the base model</p></div>
+              <div><dt class="mono">Base model</dt><dd>31.8</dd><div class="mini" data-tip="31.8 unique nouns per 100"><i style="left:0;width:31.8%"></i></div><p>Llama 3.2 3B before any tuning</p></div>
             </dl>
           </div>
         </article>
@@ -431,8 +433,45 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <h2 class="sec-title">Projects<sup class="sec-idx mono">04</sup></h2>
-          <p class="sec-note">Low-latency engines, graph algorithms, and quant research.</p>
+          <p class="sec-note">A basketball game, low-latency engines, graph search, and small language models.</p>
         </div>
+
+        <article class="case case-flip reveal" id="rimwake">
+          <div class="case-viz case-viz-rim">
+            <div class="rim-head mono">
+              <span><span class="live-dot"></span>Playable · Heat Check</span>
+              <button class="map-reset" id="rim-close" hidden>Close game</button>
+            </div>
+            <div class="rim-stage" id="rim-stage">
+              <div class="rim-poster" id="rim-poster">
+                <img class="rim-sky" src="media/rimwake-sky.webp" width="1500" height="843" alt="" loading="lazy" decoding="async" />
+                <img class="rim-hoop" src="media/rimwake-hoop.webp" width="900" height="608" alt="" loading="lazy" decoding="async" />
+                <img class="rim-player" src="media/rimwake-player.webp" width="772" height="1000" alt="Rimwake artwork: number 12 reaches for the rim above the city at sunset" loading="lazy" decoding="async" />
+                <button class="rim-play" id="rim-play"><span aria-hidden="true">▶</span> Play it here</button>
+                <span class="rim-tip mono">Six shots, three lives</span>
+              </div>
+            </div>
+          </div>
+          <div class="case-body">
+            <div class="case-kicker mono">Game · JavaScript · Canvas <span class="award">★ New</span></div>
+            <h3 class="case-title">Rimwake</h3>
+            <p class="case-lede">Five-on-five basketball in the browser, with franchise seasons, a daily comeback, and online games against friends.</p>
+            <div class="case-metrics">
+              <div><b>60 Hz</b><span>seeded match simulation</span></div>
+              <div><b>30</b><span>city teams, 210 players</span></div>
+              <div><b>349</b><span>tests passing</span></div>
+            </div>
+            <ul class="case-list">
+              <li>The simulation is repeatable, so you can rewind a play and take over from the middle of it.</li>
+              <li>For ranked games, the server replays your inputs and works out the score itself.</li>
+            </ul>
+            <div class="chips"><span>JavaScript</span><span>Canvas</span><span>WebRTC</span><span>Cloudflare Workers</span><span>SQLite</span></div>
+            <div class="case-links">
+              <a class="case-link" href="https://rimwake.adivsanklapur.workers.dev/play" target="_blank" rel="noopener">Play the full game <span class="arrow">↗</span></a>
+              <a class="case-link" href="https://github.com/adiseshvsanklapur/after-timeout" target="_blank" rel="noopener">View on GitHub <span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </article>
 
         <article class="case reveal">
           <div class="case-viz case-viz-lob">
@@ -504,22 +543,74 @@
           <div class="case-body">
             <div class="case-kicker mono">Graphs · HackDavis ’26 <span class="award">★ Top 3 of 100+ teams</span></div>
             <h3 class="case-title">AccessMap AI</h3>
-            <p class="case-lede">A wheelchair-accessible route planner over a 19.7K-node graph that combines footpaths, transit, and elevation, then explains each route in plain language.</p>
+            <p class="case-lede">An accessible route planner over an 18.3K-node graph of Davis. It weighs slope, surface, and live hazards, then explains each route in plain language.</p>
             <div class="case-metrics">
-              <div><b>19.7K</b><span>graph nodes</span></div>
+              <div><b>18.3K</b><span>graph nodes</span></div>
               <div><b>&lt;300ms</b><span>per route query</span></div>
-              <div><b>Top 3</b><span>of 100+ teams</span></div>
+              <div><b>5</b><span>accessibility profiles</span></div>
             </div>
             <ul class="case-list">
-              <li>Dijkstra over a graph that fuses footpaths, transit, and elevation. Routes are served through a FastAPI backend and a Mapbox GL frontend.</li>
-              <li>Uses Gemini 2.5 Flash to score accessibility and explain routes. Invited to the UC Davis Startup Center EIR program.</li>
+              <li>Dijkstra over footpaths with elevation data, plus transit stops on the map. Routes are served through a FastAPI backend and a Mapbox GL frontend.</li>
+              <li>Uses Gemini 2.5 Flash to score sidewalk photos for accessibility. Invited to the UC Davis Startup Center EIR program.</li>
             </ul>
             <div class="chips"><span>Python</span><span>NetworkX</span><span>Next.js</span><span>Supabase</span><span>Mapbox GL</span><span>Gemini API</span></div>
             <a class="case-link" href="https://github.com/adiseshvsanklapur/AccessMapAI" target="_blank" rel="noopener">View on GitHub <span class="arrow">↗</span></a>
           </div>
         </article>
 
-        <article class="case reveal">
+        <article class="case reveal" id="tables">
+          <div class="case-viz case-viz-lob">
+            <div class="tq" id="tq">
+              <div class="port-head mono">
+                <span><span class="live-dot"></span><span id="tq-title">Real model answers</span></span>
+                <div class="seg" role="group" aria-label="Table reasoning view">
+                  <button class="seg-b on" data-tq="ask" aria-pressed="true">Answers</button>
+                  <button class="seg-b" data-tq="scores" aria-pressed="false">Scores</button>
+                </div>
+              </div>
+
+              <div class="tq-pane" data-tqpane="ask">
+                <div class="tq-ask">
+                  <p class="tq-q" id="tq-q"></p>
+                  <button class="map-reset" id="tq-next">Next question</button>
+                </div>
+                <div class="tq-scroll"><table class="tq-table" id="tq-table"></table></div>
+                <ul class="tq-out" id="tq-out" aria-live="polite"></ul>
+                <div class="port-foot mono tq-foot"><span>Correct answer <b id="tq-gold">—</b></span><span>Flan-T5-base</span></div>
+              </div>
+
+              <div class="tq-pane" data-tqpane="scores" hidden>
+                <p class="lob-k mono">Exact match on WikiTableQuestions (higher is better)</p>
+                <div class="lob-bench tq-bench" style="--m:0.25" role="img" aria-label="Exact match, base then large model. Zero-shot 0.171 and 0.241. Fine-tuned on answers 0.157, base only. Fine-tuned with reasoning traces 0.121, base only. Structured chain-of-thought 0.019 and 0.147. Plain chain-of-thought 0.015 and 0.052.">
+                  <div class="lb-row"><span class="lb-l mono">Zero-shot</span><div class="lb-bars"><i class="lb-a" style="--v:0.171" data-tip="Zero-shot · base 0.171"></i><i class="lb-b" style="--v:0.241" data-tip="Zero-shot · large 0.241"></i></div><span class="lb-v mono">.171 / .241</span></div>
+                  <div class="lb-row"><span class="lb-l mono">Tuned</span><div class="lb-bars"><i class="lb-a" style="--v:0.157" data-tip="Fine-tuned on answers · base 0.157"></i></div><span class="lb-v mono">.157 / n/a</span></div>
+                  <div class="lb-row"><span class="lb-l mono">Tuned + traces</span><div class="lb-bars"><i class="lb-a" style="--v:0.121" data-tip="Fine-tuned with reasoning traces · base 0.121"></i></div><span class="lb-v mono">.121 / n/a</span></div>
+                  <div class="lb-row"><span class="lb-l mono">CoT, steps</span><div class="lb-bars"><i class="lb-a" style="--v:0.019" data-tip="Structured chain-of-thought · base 0.019"></i><i class="lb-b" style="--v:0.147" data-tip="Structured chain-of-thought · large 0.147"></i></div><span class="lb-v mono">.019 / .147</span></div>
+                  <div class="lb-row"><span class="lb-l mono">CoT, plain</span><div class="lb-bars"><i class="lb-a" style="--v:0.015" data-tip="Plain chain-of-thought · base 0.015"></i><i class="lb-b" style="--v:0.052" data-tip="Plain chain-of-thought · large 0.052"></i></div><span class="lb-v mono">.015 / .052</span></div>
+                </div>
+                <div class="port-foot mono"><span><i class="sw sw-accent"></i> Flan-T5-base &nbsp;<i class="sw sw-ink"></i> Flan-T5-large</span><span>CoT = chain-of-thought</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="case-body">
+            <div class="case-kicker mono">NLP · Flan-T5 · Team of five</div>
+            <h3 class="case-title">Table Reasoning in Small LLMs</h3>
+            <p class="case-lede">Does step-by-step prompting or fine-tuning help a small model read tables? Neither beat simply asking the question.</p>
+            <div class="case-metrics">
+              <div><b>0.241</b><span>best exact match, zero-shot</span></div>
+              <div><b>5</b><span>methods compared</span></div>
+              <div><b>161</b><span>tests passing</span></div>
+            </div>
+            <ul class="case-list">
+              <li>Plain chain-of-thought dropped the larger model from 0.241 to 0.052. It talked through the table instead of naming the cell.</li>
+              <li>My part was the shared scoring code and the zero-shot baseline.</li>
+            </ul>
+            <div class="chips"><span>Python</span><span>PyTorch</span><span>Hugging Face</span><span>Flan-T5</span></div>
+            <a class="case-link" href="https://github.com/adiseshvsanklapur/ECS111FinalProject" target="_blank" rel="noopener">View on GitHub <span class="arrow">↗</span></a>
+          </div>
+        </article>
+
+        <article class="case case-flip reveal">
           <div class="case-viz case-viz-port">
             <div class="port" id="port">
               <div class="port-head mono"><span><span class="live-dot"></span>Portfolio optimizer</span><span class="collapse-note">illustrative data</span></div>
@@ -547,6 +638,46 @@
           </div>
         </article>
 
+        <article class="case reveal" id="inspector">
+          <div class="case-viz case-viz-lob">
+            <div class="insp" id="insp">
+              <div class="port-head mono"><span><span class="live-dot"></span>One prompt, judged</span><span class="collapse-note">real run</span></div>
+              <div class="insp-flow">
+                <svg class="insp-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="d-edge-hot d-flow" d="M25 50 H37" />
+                  <path data-ilink="0" d="M63 50 C70 50 66 16 74 16" />
+                  <path data-ilink="1" d="M63 50 H74" />
+                  <path data-ilink="2" d="M63 50 C70 50 66 84 74 84" />
+                </svg>
+                <div class="insp-node"><span class="mono">Prompt</span>Summarize the benefits of exercise.</div>
+                <div class="insp-node insp-hot"><span class="mono">Mistral</span>Lists ten benefits.</div>
+                <div class="insp-crit" role="group" aria-label="What the judge scored">
+                  <button data-crit="0" aria-pressed="true">Accuracy</button>
+                  <button data-crit="1" aria-pressed="false">Clarity</button>
+                  <button data-crit="2" aria-pressed="false">Relevance</button>
+                </div>
+              </div>
+              <blockquote class="insp-quote"><span class="mono">The judge said</span><p id="insp-q"></p></blockquote>
+              <div class="port-foot mono tq-foot"><span>Score <b>9 / 10</b></span><span>Latency <b>6.44 s</b></span><span>Cost <b>$0</b></span></div>
+            </div>
+          </div>
+          <div class="case-body">
+            <div class="case-kicker mono">ML evaluation · FastAPI · React</div>
+            <h3 class="case-title">LLM Inspector</h3>
+            <p class="case-lede">Runs a prompt through a local model, then has an LLM judge score the answer and explain why.</p>
+            <div class="case-metrics">
+              <div><b>3</b><span>criteria: accuracy, clarity, relevance</span></div>
+              <div><b>0–10</b><span>score for every answer</span></div>
+              <div><b>Local</b><span>runs on Ollama</span></div>
+            </div>
+            <ul class="case-list">
+              <li>Tests one prompt or a whole batch, and times each answer.</li>
+            </ul>
+            <div class="chips"><span>Python</span><span>FastAPI</span><span>React</span><span>Ollama</span></div>
+            <a class="case-link" href="https://github.com/adiseshvsanklapur/LLM-Inspector" target="_blank" rel="noopener">View on GitHub <span class="arrow">↗</span></a>
+          </div>
+        </article>
+
         <div class="archive reveal">
           <div class="archive-head">
             <h3 class="archive-title">Archive</h3>
@@ -559,11 +690,11 @@
               <span class="a-stack mono">Python · LLaMA · Groq</span><span class="arrow">↗</span></a></li>
             <li><a href="https://github.com/adiseshvsanklapur/ai-slides-generator" target="_blank" rel="noopener">
               <span class="a-name">AI Slides Creator</span>
-              <span class="a-desc">GPT-4o pipeline that turns documents into slide decks, with Ollama for offline inference.</span>
+              <span class="a-desc">GPT-4o pipeline that turns documents into slide decks.</span>
               <span class="a-stack mono">FastAPI · Streamlit · GPT-4o</span><span class="arrow">↗</span></a></li>
             <li><a href="https://carto-campus.vercel.app" target="_blank" rel="noopener">
               <span class="a-name">Carto-Campus</span>
-              <span class="a-desc">Campus navigation app used by 100+ students.</span>
+              <span class="a-desc">Campus navigation app with a Mapbox map.</span>
               <span class="a-stack mono">React · Node.js · Firebase</span><span class="arrow">↗</span></a></li>
             <li><a href="https://github.com/adiseshvsanklapur/FakeNewsDetector" target="_blank" rel="noopener">
               <span class="a-name">Fake News Detector</span>
@@ -625,7 +756,7 @@
             <p class="edu-course"><span class="mono">Coursework</span> Data Structures &amp; Algorithms, Computer Architecture, Databases, Linear Algebra, Probability &amp; Statistics</p>
           </div>
           <ul class="honors">
-            <li><span class="h-v">ICML 2026</span><span class="h-l">First-author publication</span></li>
+            <li><span class="h-v">ICML 2026</span><span class="h-l">Workshop paper, sole author</span></li>
             <li><span class="h-v">Top 3</span><span class="h-l">of 100+ teams, HackDavis ’26</span></li>
             <li><span class="h-v">Top 5</span><span class="h-l">Cornell Quant ’23</span></li>
             <li><span class="h-v">AWS</span><span class="h-l">Certified</span></li>
@@ -643,7 +774,7 @@
         </div>
         <div class="about-copy reveal">
           <p class="about-lead">I started writing code at eleven. Now I spend my time where <mark>theory meets the metal</mark>: training language models, taking latency out of hot paths, and shipping software people actually use.</p>
-          <p>I study Computer Science at UC Davis. My work so far spans robotics sensor fusion, a campus platform with hundreds of users, applied AI for manufacturing, and production search. What ties it together is that I like measuring things, and I like it most when the numbers move in the right direction.</p>
+          <p>I study Computer Science at UC Davis. My work so far spans robotics sensor fusion, a campus platform, applied AI for manufacturing, and production search. What ties it together is that I like measuring things, and I like it most when the numbers move in the right direction.</p>
           <p>Away from the keyboard I play classical piano (Certificate of Merit, Level 10), mostly Chopin and Rachmaninoff. Try the keys.</p>
         </div>
         <div class="piano-card reveal" id="piano">
@@ -696,14 +827,16 @@
       </div>
       <dl class="tldr-facts">
         <div><dt class="mono">Now</dt><dd>Software Engineering Intern, <b>Shopify</b> (search index serving)</dd></div>
-        <div><dt class="mono">Research</dt><dd>First author, <b>ICML 2026</b> · AI Systems Researcher, <b>ARMS Lab</b></dd></div>
+        <div><dt class="mono">Research</dt><dd>Sole author, <b>ICML 2026 workshop</b> · AI Systems Researcher, <b>ARMS Lab</b></dd></div>
       </dl>
       <ul class="tldr-list">
-        <li><b>C++20 inference router for vLLM:</b> −43% p99 latency, 79% cache hit rate, zero divergence over 50K generations.</li>
+        <li><b>C++20 inference router for vLLM:</b> sends repeat prompts to the replica that already holds their KV cache.</li>
         <li><b>C++20 limit order book:</b> 23M msg/s, 6.1× faster cancels than std::map, 0 divergences over 30M fuzzed messages.</li>
-        <li><b>ARMS Lab:</b> tolerance queries cut from multi-second LLM calls to sub-40 ms.</li>
+        <li><b>Rimwake:</b> five-on-five basketball in the browser, 349 tests passing.</li>
+        <li><b>Table reasoning study:</b> five ways to make small LLMs read tables. Plain zero-shot won.</li>
+        <li><b>ARMS Lab:</b> tolerance queries answered from SQL in under 40 ms.</li>
         <li><b>Arcadia (robotics):</b> −40% navigation error with a C++ ROS Kalman fusion pipeline.</li>
-        <li><b>Pinpoint:</b> shipped a real-time platform to 500+ students on Next.js, Supabase, PostgreSQL.</li>
+        <li><b>Pinpoint:</b> a lost-and-found platform for UC Davis on Next.js and Supabase.</li>
         <li><b>Honors:</b> Top 3 of 100+ at HackDavis ’26 · Top 5 Cornell Quant ’23 · AWS Certified · Dean’s List.</li>
       </ul>
       <p class="tldr-stack"><span class="mono">Core stack</span> C++17/20 · Python · SQL · TypeScript · PyTorch · vLLM · Docker · Kubernetes · PostgreSQL</p>

@@ -744,6 +744,141 @@
   })();
 
   /* ============================================================
+     Rimwake: artwork that follows the pointer, then the real game in a frame
+     ============================================================ */
+  (function rimwake() {
+    var stage = $("#rim-stage");
+    if (!stage) return;
+    var poster = $("#rim-poster"), play = $("#rim-play"), close = $("#rim-close"), frame = null;
+    if (!reduced) {
+      stage.addEventListener("pointermove", function (e) {
+        var b = stage.getBoundingClientRect();
+        poster.style.setProperty("--px", ((e.clientX - b.left) / b.width - 0.5).toFixed(3));
+        poster.style.setProperty("--py", ((e.clientY - b.top) / b.height - 0.5).toFixed(3));
+      });
+      stage.addEventListener("pointerleave", function () { poster.style.setProperty("--px", 0); poster.style.setProperty("--py", 0); });
+    }
+    function stop() {
+      if (!frame) return;
+      frame.remove(); frame = null;
+      poster.hidden = false; close.hidden = true;
+      stage.classList.remove("playing");
+    }
+    play.addEventListener("click", function () {
+      frame = document.createElement("iframe");
+      frame.src = "https://rimwake.adivsanklapur.workers.dev/play?mode=heat";
+      frame.title = "Rimwake, Heat Check";
+      frame.allow = "autoplay; fullscreen";
+      var f = frame;
+      f.addEventListener("load", function () { if (f === frame) f.focus(); });
+      stage.appendChild(frame);
+      poster.hidden = true; close.hidden = false;
+      stage.classList.add("playing");
+    });
+    close.addEventListener("click", function () { stop(); play.focus(); });
+    whileVisible(stage, function () {}, stop); // no sound or work once it is scrolled away
+  })();
+
+  /* ============================================================
+     Table reasoning: real questions, tables and Flan-T5-base outputs.
+     Outputs are from results/*_seed13.json in the project repo; tables are
+     from WikiTableQuestions (CC BY-SA 4.0), trimmed to the columns shown.
+     ============================================================ */
+  (function tableQA() {
+    var box = $("#tq");
+    if (!box) return;
+    var METHODS = ["Zero-shot", "Tuned", "Tuned + traces", "CoT, steps", "CoT, plain"];
+    /* hot = cells that hold the answer, as "row,column" */
+    var QS = [
+      {
+        q: "After Justin Rose won in 2011, who won next?", gold: "Rory McIlroy", hot: ["2,1"],
+        head: ["Year", "Player", "Country", "To par"],
+        rows: [["2014", "", "", ""], ["2013", "Zach Johnson", "United States", "–16"], ["2012", "Rory McIlroy", "Northern Ireland", "–20"], ["2011", "Justin Rose", "England", "–13"], ["2010", "Dustin Johnson", "United States", "–9"], ["2009", "Tiger Woods (2)", "United States", "–19"], ["2008", "Camilo Villegas", "Colombia", "–15"], ["2007", "Tiger Woods", "United States", "–22"]],
+        out: [["Rory McIlroy", 1], ["Dustin Johnson", 0], ["Dustin Johnson", 0], ["Step 1: To par, the winner must score 2 strokes. To par is the margin of victory. Rory McIlroy is the winner. Rory McIlroy is the winner.", 0], ["Dustin Johnson", 0]],
+      },
+      {
+        q: "What is the number of ships sold for scrap?", gold: "2", hot: ["0,2", "5,2"],
+        head: ["No.", "Name", "Fate"],
+        rows: [["F00", "Jervis", "Sold for scrap 1949"], ["F22", "Jackal", "Bombed off Mersa Matruh on 11 May 1942"], ["F34", "Jaguar", "Torpedoed by German U-boat U.652"], ["F46", "Juno", "Bombed and sunk south of Crete"], ["F53", "Janus", "Torpedoed and sunk off Anzio"], ["F61", "Javelin", "Sold for scrap 1949"], ["F72", "Jersey", "Mined off Valletta 2 May 1941"], ["F85", "Jupiter", "Hit a Dutch mine"], ["-", "Jubilant", "Ordered March 1937, cancelled"]],
+        out: [["F80", 0], ["2", 1], ["2", 1], ["Step 1: The number of ships sold for scrap is F00. The number of ships sold for scrap is F00. Therefore, the answer is F00.", 0], ["The number of ships sold for scrap is F00. The number of ships sold for scrap is F72. The number of ships sold for scrap is F85. Therefore, the answer is F85.", 0]],
+      },
+      {
+        q: "Ballymore Eustace is from the same county as what team that won in 2009?", gold: "Maynooth", hot: ["2,0"],
+        head: ["Team", "County", "Wins", "Years won"],
+        rows: [["Greystones", "Wicklow", "1", "2011"], ["Ballymore Eustace", "Kildare", "1", "2010"], ["Maynooth", "Kildare", "1", "2009"], ["Ballyroan Abbey", "Laois", "1", "2008"], ["Fingal Ravens", "Dublin", "1", "2007"], ["Confey", "Kildare", "1", "2006"], ["Crettyard", "Laois", "1", "2005"], ["Wolfe Tones", "Meath", "1", "2004"], ["Dundalk Gaels", "Louth", "1", "2003"]],
+        out: [["Maynooth", 1], ["Ballyroan Abbey", 0], ["Ballyroan Abbey", 0], ["Step 1: Maynooth is the county in which Ballymore Eustace is from. Maynooth is the county in which Ballyroan Abbey is from. Ballyroan Abbey is the county in which Ballyroan Ravens is from.", 0], ["Maynooth is in Kildare. Maynooth is in Kildare. Maynooth is in Kildare.", 0]],
+      },
+    ];
+    var table = $("#tq-table"), out = $("#tq-out"), at = 0;
+    function add(tag, text, parent, cls) {
+      var n = document.createElement(tag);
+      if (text != null) n.textContent = text;
+      if (cls) n.className = cls;
+      parent.appendChild(n);
+      return n;
+    }
+    function show(i) {
+      var d = QS[i];
+      $("#tq-q").textContent = d.q;
+      $("#tq-gold").textContent = d.gold;
+      table.textContent = ""; out.textContent = "";
+      var hr = add("tr", null, add("thead", null, table));
+      d.head.forEach(function (h) { add("th", h, hr).scope = "col"; });
+      var tb = add("tbody", null, table);
+      d.rows.forEach(function (r, y) {
+        var tr = add("tr", null, tb);
+        r.forEach(function (c, x) { add("td", c, tr, d.hot.indexOf(y + "," + x) !== -1 ? "hot" : ""); });
+      });
+      d.out.forEach(function (o, k) {
+        var li = add("li", null, out, o[1] ? "ok" : "no");
+        li.style.setProperty("--i", k);
+        add("span", METHODS[k], li, "tq-m mono");
+        add("span", o[0], li, "tq-a").title = o[0];
+        var m = add("span", o[1] ? "✓" : "✕", li, "tq-x");
+        m.setAttribute("role", "img");
+        m.setAttribute("aria-label", o[1] ? "correct" : "wrong");
+      });
+    }
+    $("#tq-next").addEventListener("click", function () { at = (at + 1) % QS.length; show(at); });
+    $$("[data-tq]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$("[data-tq]").forEach(function (o) { o.classList.toggle("on", o === b); o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        $$("[data-tqpane]").forEach(function (p) { p.hidden = p.dataset.tqpane !== b.dataset.tq; });
+        $("#tq-title").textContent = b.dataset.tq === "ask" ? "Real model answers" : "All results";
+      });
+    });
+    show(0);
+  })();
+
+  /* ============================================================
+     LLM Inspector: the judge's feedback from the run shown in the repo
+     ============================================================ */
+  (function inspector() {
+    var box = $("#insp");
+    if (!box) return;
+    var QUOTES = [
+      "…showcasing excellent accuracy (all points are supported by scientific evidence).",
+      "The text is well-structured and easy to follow, making it clear and concise.",
+      "Overall, the response effectively addresses the prompt and provides valuable information on the advantages of regular physical activity.",
+    ];
+    var btns = $$("[data-crit]", box), links = $$("[data-ilink]", box), q = $("#insp-q"), at = 0, timer = null, touched = false;
+    function pick(i) {
+      at = i;
+      btns.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+      links.forEach(function (l, k) { l.setAttribute("class", k === i ? "d-edge-hot d-flow" : "d-edge"); });
+      q.textContent = "“" + QUOTES[i] + "”";
+    }
+    function stopTour() { clearInterval(timer); timer = null; }
+    btns.forEach(function (b, k) {
+      var go = function () { touched = true; stopTour(); pick(k); };
+      b.addEventListener("click", go);
+      b.addEventListener("mouseenter", go);
+    });
+    pick(0);
+    whileVisible(box, function () { if (!reduced && !touched && !timer) timer = setInterval(function () { pick((at + 1) % 3); }, 3200); }, stopTour);
+  })();
+
+  /* ============================================================
      Order book: live price ladder (simulated flow) + real benchmarks
      ============================================================ */
   (function orderBook() {
@@ -891,15 +1026,18 @@
       ["shopify", "Shopify", ["C++"]],
       ["icml", "ICML 2026 paper", ["LoRA/PEFT", "MLX", "Python"]],
       ["router", "Inference router", ["vLLM", "C++", "Docker", "Kubernetes"]],
+      ["rimwake", "Rimwake", ["JavaScript", "SQL"]],
       ["lob", "Order book engine", ["C++"]],
-      ["arms", "ARMS Lab", ["Python", "FastAPI", "SQL", "C#", "RAG"]],
+      ["tables", "Table reasoning study", ["PyTorch", "Hugging Face", "Python"]],
+      ["arms", "ARMS Lab", ["Python", "FastAPI", "SQL", "C#"]],
       ["access", "AccessMap AI", ["Python", "FastAPI", "Next.js", "Supabase"]],
       ["quant", "Cornell Quant engine", ["Python", "Pandas"]],
+      ["inspector", "LLM Inspector", ["Python", "FastAPI", "React"]],
       ["pinpoint", "Pinpoint", ["Next.js", "Supabase", "PostgreSQL"]],
       ["arcadia", "Arcadia", ["C++", "ROS", "OpenCV"]],
       ["asdrp", "ASDRP", ["Python"]],
     ];
-    var TOOLS = ["LoRA/PEFT", "MLX", "vLLM", "Python", "Docker", "Kubernetes", "C++", "RAG", "FastAPI", "SQL", "C#", "Pandas", "Next.js", "Supabase", "PostgreSQL", "ROS", "OpenCV"];
+    var TOOLS = ["LoRA/PEFT", "MLX", "vLLM", "PyTorch", "Hugging Face", "Python", "Docker", "Kubernetes", "C++", "FastAPI", "JavaScript", "SQL", "C#", "Pandas", "React", "Next.js", "Supabase", "PostgreSQL", "ROS", "OpenCV"];
     var deg = {};
     WORK.forEach(function (w) { w[2].forEach(function (t) { deg[t] = (deg[t] || 0) + 1; }); });
     var left = $("#g-left"), right = $("#g-right"), svg = $("#g-links"), nodes = {}, links = [];
@@ -1074,7 +1212,7 @@
       "B.S. Computer Science, UC Davis (Exp. Dec 2027)",
       "",
       "Now: Software Engineering Intern, Shopify (search index serving)",
-      "Research: First author, ICML 2026; AI Systems Researcher, ARMS Lab",
+      "Research: Sole author, ICML 2026 workshop; AI Systems Researcher, ARMS Lab",
       "",
     ];
     $$(".tldr-list li", tldr).forEach(function (li) { lines.push("- " + li.textContent.replace(/\s+/g, " ").trim()); });
@@ -1093,21 +1231,25 @@
   function openUrl(u) { return function () { window.open(u, "_blank", "noopener"); }; }
   var ITEMS = [
     { g: "Start here", l: "30-second summary", ic: "⚡", k: "tldr overview", run: openTldr },
-    { g: "Go to", l: "Flagship: inference router", s: "C++20 · −43% p99", ic: "01", k: "project systems vllm", run: goTo("flagship") },
+    { g: "Go to", l: "Flagship: inference router", s: "C++20 · prefix-aware", ic: "01", k: "project systems vllm", run: goTo("flagship") },
     { g: "Go to", l: "Experience", s: "Shopify, ARMS Lab, Arcadia…", ic: "02", k: "work jobs internship", run: goTo("experience") },
     { g: "Go to", l: "Research", s: "ICML 2026", ic: "03", k: "paper publication llm", run: goTo("research") },
-    { g: "Go to", l: "Projects", s: "Order book, AccessMap, Cornell Quant", ic: "04", k: "builds quant graph lob c++", run: goTo("projects") },
+    { g: "Go to", l: "Projects", s: "Rimwake, order book, AccessMap…", ic: "04", k: "builds quant graph lob c++ game basketball tables inspector", run: goTo("projects") },
     { g: "Go to", l: "Toolkit & education", s: "Skills, UC Davis", ic: "05", k: "skills languages education honors", run: goTo("toolkit") },
     { g: "Go to", l: "About", ic: "06", k: "bio piano", run: goTo("about") },
     { g: "Go to", l: "Contact", ic: "07", k: "email hire reach", run: goTo("contact") },
     { g: "Do", l: "Copy email address", s: EMAIL, ic: "@", k: "contact mail", run: copyEmail },
     { g: "Do", l: "Toggle light / dark", ic: "◐", k: "theme mode dark light", run: toggleTheme },
     { g: "Do", l: "Play a Chopin phrase", ic: "♪", k: "piano music", run: function () { goTo("about")(); setTimeout(playPhrase, reduced ? 0 : 500); } },
+    { g: "Open", l: "Play Rimwake", s: "Browser game", ic: "↗", k: "basketball game project new", run: openUrl("https://rimwake.adivsanklapur.workers.dev/play") },
     { g: "Open", l: "GitHub", s: "adiseshvsanklapur", ic: "↗", k: "code repos", run: openUrl("https://github.com/adiseshvsanklapur") },
     { g: "Open", l: "LinkedIn", s: "adivsanklapur", ic: "↗", k: "profile", run: openUrl("https://www.linkedin.com/in/adivsanklapur/") },
     { g: "Open", l: "ICML 2026 paper", s: "PDF", ic: "↗", k: "research diversity synthetic data", run: openUrl("https://genaicreativity.org/icml2026/files/67/67_paper.pdf") },
     { g: "Open", l: "Inference router repo", s: "GitHub", ic: "↗", k: "vllm c++ project", run: openUrl("https://github.com/adiseshvsanklapur/cache-aware-inference-router") },
     { g: "Open", l: "Order book engine repo", s: "GitHub", ic: "↗", k: "lob c++ quant matching", run: openUrl("https://github.com/adiseshvsanklapur/High-Performance-LOB") },
+    { g: "Open", l: "Rimwake repo", s: "GitHub", ic: "↗", k: "basketball game javascript project", run: openUrl("https://github.com/adiseshvsanklapur/after-timeout") },
+    { g: "Open", l: "Table reasoning repo", s: "GitHub", ic: "↗", k: "flan t5 nlp llm project", run: openUrl("https://github.com/adiseshvsanklapur/ECS111FinalProject") },
+    { g: "Open", l: "LLM Inspector repo", s: "GitHub", ic: "↗", k: "judge evaluation ollama project", run: openUrl("https://github.com/adiseshvsanklapur/LLM-Inspector") },
     { g: "Open", l: "AccessMap AI repo", s: "GitHub", ic: "↗", k: "hackdavis project map", run: openUrl("https://github.com/adiseshvsanklapur/AccessMapAI") },
   ];
   function render() {
